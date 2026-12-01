@@ -1,0 +1,6 @@
+_build/
+*.install
+inputs/
+
+.vscode
+aoc2026.opam
