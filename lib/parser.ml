@@ -21,17 +21,18 @@ let guard cond =
 
 let eos input = input.pos >= String.length input.text
 
-let satisfy pred =
+let satisfy pred : char parser =
  fun input ->
   if eos input then Error (input.pos, "end of string")
   else
     let c = input.text.[input.pos] in
     if pred c then
-      let rest = { text = input.text; pos = input.pos + 1 } in
+      let rest = { input with pos = input.pos + 1 } in
       Ok (c, rest)
     else Error (input.pos, "char fails predicate")
 
 let char c = satisfy (fun x -> x = c)
+let any_char = satisfy (fun _ -> true)
 
 let ( |*> ) (p : 'a parser) k =
  fun input -> match p input with Ok (x, rest) -> k x rest | Error e -> Error e
@@ -77,6 +78,15 @@ let some p =
 let map f (p : 'a parser) =
  fun input ->
   match p input with Ok (x, rest) -> Ok (f x, rest) | Error e -> Error e
+
+let filter_map f (p : 'a parser) =
+ fun input ->
+  match p input with
+  | Ok (x, rest) -> (
+      match f x with
+      | Some y -> Ok (y, rest)
+      | None -> Error (input.pos, "filter_map predicate failed"))
+  | Error e -> Error e
 
 let ( let+ ) p f = map f p
 
