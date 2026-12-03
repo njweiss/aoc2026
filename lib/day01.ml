@@ -1,7 +1,6 @@
-open Parser
-open Util
-
 let day1_helper input comparator =
+  let open Parser in
+  let open Util in
   input
   |> run_exn (sep_by integer (char '\n'))
   |> IntFreq.of_list |> IntFreq.M.to_list
