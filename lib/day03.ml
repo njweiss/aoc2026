@@ -37,23 +37,21 @@ let count_squares coords =
     coords 0
 
 let count_squares_rot coords =
-  let valid_diagonals =
-    CoordSet.fold
-      (fun ((i, j) as p1) acc ->
-        let _, _, rest = CoordSet.split p1 coords in
-        CoordSet.fold
-          (fun (i', j') acc ->
-            let dx = i' - i and dy = j' - j in
-            if (dx + dy) mod 2 = 0 then
-              let c1 = ((i + i' - dy) / 2, (j + j' + dx) / 2) in
-              let c2 = ((i + i' + dy) / 2, (j + j' - dx) / 2) in
-              if CoordSet.mem c1 coords && CoordSet.mem c2 coords then acc + 1
-              else acc
-            else acc)
-          rest acc)
-      coords 0
+  let forms_square (i, j) (i', j') =
+    let dx = i' - i and dy = j' - j in
+    (dx + dy) mod 2 = 0
+    &&
+    let c1 = ((i + i' - dy) / 2, (j + j' + dx) / 2) in
+    let c2 = ((i + i' + dy) / 2, (j + j' - dx) / 2) in
+    CoordSet.mem c1 coords && CoordSet.mem c2 coords
   in
-  valid_diagonals / 2
+  let count_from p1 acc =
+    let _, _, rest = CoordSet.split p1 coords in
+    CoordSet.fold
+      (fun p2 acc -> if forms_square p1 p2 then acc + 1 else acc)
+      rest acc
+  in
+  CoordSet.fold count_from coords 0 / 2
 
 let part1 input =
   input |> parse_day3 |> build_set |> count_squares |> string_of_int
