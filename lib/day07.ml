@@ -90,8 +90,7 @@ let reduce_gcd expr =
   else
     let g = StringMap.fold (fun _ coeff acc -> gcd acc coeff) expr.terms 0 in
     if g <= 1 then Ok expr
-    else if expr.const mod g <> 0 then
-      Error "Inconsistent integer equation (const not divisible by term GCD)"
+    else if expr.const mod g <> 0 then Error "Inconsistent integer equation"
     else
       Ok
         {
