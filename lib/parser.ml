@@ -33,6 +33,7 @@ let satisfy pred : char parser =
 
 let char c = satisfy (fun x -> x = c)
 let any_char = satisfy (fun _ -> true)
+let new_line = char '\n'
 
 let ( |*> ) (p : 'a parser) k =
  fun input -> match p input with Ok (x, rest) -> k x rest | Error e -> Error e

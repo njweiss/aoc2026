@@ -10,7 +10,7 @@ module CoordSet = Set.Make (Coord)
 let parse_day3 =
   let open Parser in
   let cell = char '.' <|> char '#' in
-  run_exn (sep_by (some cell) (char '\n'))
+  run_exn (sep_by (some cell) new_line)
 
 let build_set grid =
   grid |> List.to_seq

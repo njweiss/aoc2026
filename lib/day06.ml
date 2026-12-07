@@ -9,7 +9,7 @@ let parse_day6 =
     *> let* connections = sep_by integer (char ',') in
        of_val (light, connections)
   in
-  run_exn (sep_by parse_line (char '\n'))
+  run_exn (sep_by parse_line new_line)
 
 let build_adj_map =
   let add_connection a map b =

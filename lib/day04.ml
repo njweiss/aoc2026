@@ -1,6 +1,6 @@
 let parse_day4 =
   let open Parser in
-  run_exn (sep_by (take_while (fun c -> c <> '\n')) (char '\n'))
+  run_exn (sep_by (take_while (fun c -> c <> '\n')) new_line)
 
 let rec check_char str pos stride c =
   if pos >= String.length str then true

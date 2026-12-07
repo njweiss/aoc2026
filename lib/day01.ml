@@ -2,7 +2,7 @@ let day1_helper input comparator =
   let open Parser in
   let open Util in
   input
-  |> run_exn (sep_by integer (char '\n'))
+  |> run_exn (sep_by integer new_line)
   |> IntFreq.of_list |> IntFreq.M.to_list
   |> List.sort (fun (_, c1) (_, c2) -> comparator c2 c1)
   |> function
