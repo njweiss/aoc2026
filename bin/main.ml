@@ -9,7 +9,13 @@ let days =
     (5, (Day05.part1, Day05.part2));
     (6, (Day06.part1, Day06.part2));
     (7, (Day07.part1, Day07.part2));
+    (8, (Day08.part1, Day08.part2));
   ]
+
+let timed f =
+  let start = Sys.time () in
+  let result = f () in
+  (result, (Sys.time () -. start) *. 1000.)
 
 let usage () =
   prerr_endline "usage: aoc2026 DAY [INPUT_FILE]";
@@ -31,4 +37,6 @@ let () =
       exit 1
   | Some (part1, part2) ->
       let input = Util.read_file path in
-      Printf.printf "Part 1: %s\nPart 2: %s\n" (part1 input) (part2 input)
+      let r1, t1 = timed (fun () -> part1 input) in
+      let r2, t2 = timed (fun () -> part2 input) in
+      Printf.printf "Part 1: %s (%.3f ms)\nPart 2: %s (%.3f ms)\n" r1 t1 r2 t2
